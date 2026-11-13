@@ -175,8 +175,16 @@
             "group": "2026",
             "pages": [
               {
+                "group": "November",
+                "pages": [
+                  "release-notes/2026/11-13"
+                ]
+              },
+              {
                 "group": "October",
                 "pages": [
+                  "release-notes/2026/10-31",
+                  "release-notes/2026/10-19",
                   "release-notes/2026/10-12"
                 ]
               },

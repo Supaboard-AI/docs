@@ -1,8 +1,8 @@
 {
-  "reviewed_on": "2026-10-12",
+  "reviewed_on": "2026-11-13",
   "timezone": "Asia/Kolkata",
   "method": "Roundups of user-visible changes introduced through first-parent merges into production. Remote production heads were checked with git ls-remote. Dates are roundup cutoffs, not deployment confirmations. Frontend and backend readiness were considered together. Internal refactors, CI, secrets/configuration changes, and unverified performance claims are omitted.",
-  "coverage": "April 1 through October 12, 2026. Frontend history covers the full interval; the supplied backend repository begins April 25 and its first staging-to-production PR is May 8. Earlier backend claims cannot be established from this repository.",
+  "coverage": "April 1 through November 13, 2026. Frontend history covers the full interval; the supplied backend repository begins April 25 and its first staging-to-production PR is May 8. Earlier backend claims cannot be established from this repository.",
   "editorial_references": [
     "https://www.mintlify.com/blog/five-changelog-principles-from-best-developer-brands",
     "https://www.mintlify.com/library/how-to-write-release-notes"
@@ -10,11 +10,11 @@
   "repositories": {
     "frontend": {
       "url": "https://github.com/Supaboard-AI/supaboard-frontend",
-      "production_head": "c98f6bd48426993f624a9215f4c2ea75f0052f43"
+      "production_head": "326c1ef2d7f9387244977447e8b046ebd29bc0d8"
     },
     "backend": {
       "url": "https://github.com/Supaboard-AI/go-supaboard-backend",
-      "production_head": "47ec57a2a736869fb50f5b711241ca2111606cf0"
+      "production_head": "dc1b134c0300fe916a12de8f3b9616875f0ba911"
     }
   },
   "roundups": [
@@ -3619,6 +3619,740 @@
               "repository": "backend",
               "commit": "dd10d7589c863e1b3aa9ccb06a17d90a4c2fb149",
               "introduced_by": "7e381e2c7da8c8e9d2f47af5052cf2c44a093f02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "release-notes/2026/10-19",
+      "from": "2026-10-13",
+      "through": "2026-10-19",
+      "production_merges": [
+        {
+          "repository": "frontend",
+          "sha": "7fb485438ba13f7d9d044ffc5cd90738f560c723",
+          "merged_at": "2026-10-12T14:36:40+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/856"
+        },
+        {
+          "repository": "frontend",
+          "sha": "e6175bb68377b91835a3c230528a2da61ffcb977",
+          "merged_at": "2026-10-12T19:50:18+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/858"
+        },
+        {
+          "repository": "frontend",
+          "sha": "71c290bd00b306155992eb47d441be2acd5b42ae",
+          "merged_at": "2026-10-14T19:02:47+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/861"
+        },
+        {
+          "repository": "frontend",
+          "sha": "66469b56a65e1508a2a4b8f60e832037ba0f5ff7",
+          "merged_at": "2026-10-17T18:04:54+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/866"
+        },
+        {
+          "repository": "frontend",
+          "sha": "1c3c25de6cf61cfaa080282affb323646c06bc26",
+          "merged_at": "2026-10-18T19:34:27+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/868"
+        },
+        {
+          "repository": "frontend",
+          "sha": "a29ec7a90ac1415658298ab49f3866ec1b98658c",
+          "merged_at": "2026-10-19T16:46:15+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/871"
+        },
+        {
+          "repository": "frontend",
+          "sha": "aa57585dedfad8b0ebb163502774b1d4f9eeb9c7",
+          "merged_at": "2026-10-19T18:43:13+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/873"
+        },
+        {
+          "repository": "backend",
+          "sha": "6b472f8b41e537c9aa7ddb22db85a23406c1de31",
+          "merged_at": "2026-10-12T14:36:13+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/444"
+        },
+        {
+          "repository": "backend",
+          "sha": "4dd53601d994e2a79ca81629895a76b5cb6544b9",
+          "merged_at": "2026-10-12T18:13:00+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/446"
+        },
+        {
+          "repository": "backend",
+          "sha": "f6416f5bb5a6f0b605c866e97c2256cc250431aa",
+          "merged_at": "2026-10-14T17:16:19+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/450"
+        },
+        {
+          "repository": "backend",
+          "sha": "cadbbf25610eef93879a439a3247d7bc9462521c",
+          "merged_at": "2026-10-17T18:03:56+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/456"
+        },
+        {
+          "repository": "backend",
+          "sha": "302f6354acfccb0bcc2d237c47b7e63cc9db08c8",
+          "merged_at": "2026-10-18T20:19:33+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/458"
+        },
+        {
+          "repository": "backend",
+          "sha": "ebf5301d7a49c44bb1fc6d62fa9dfe08d8953226",
+          "merged_at": "2026-10-19T16:12:50+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/461"
+        },
+        {
+          "repository": "backend",
+          "sha": "a9043790992a8469a541c32e263b2da75e765aa5",
+          "merged_at": "2026-10-19T18:44:38+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/464"
+        }
+      ],
+      "changes": [
+        {
+          "category": "New",
+          "text": "**Create Markdown, Word, and HTML files in chat.** The Analyst can produce these documents as file cards. Use **Convert to** on a card to turn the file into another type. [Create reports](/artifacts/reports-and-presentations).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "12938c68845e15e0390034a1c877beec0e00d64e",
+              "introduced_by": "66469b56a65e1508a2a4b8f60e832037ba0f5ff7"
+            },
+            {
+              "repository": "backend",
+              "commit": "f4ac08539e8a374a451bf931a02c0d833030bc15",
+              "introduced_by": "cadbbf25610eef93879a439a3247d7bc9462521c"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Apply dashboard filters to every widget.** Filters reach widgets across data sources, including MongoDB and Python widgets. [Add filters](/dashboards/filters/how-to-add-filters-to-your-dashboard).",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "3a545ff9f6a8a2a7314144770f0cfc504dc33962",
+              "introduced_by": "cadbbf25610eef93879a439a3247d7bc9462521c"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Charts plot the query's value columns when the saved y-axis no longer matches the query, and datasite share links point to the right address.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "e6e612c6acf956ef8deb9137b2f0294fc2493c1d",
+              "introduced_by": "a29ec7a90ac1415658298ab49f3866ec1b98658c"
+            },
+            {
+              "repository": "frontend",
+              "commit": "cc2f410c0870159381d625ec7c71e53559d9344f",
+              "introduced_by": "71c290bd00b306155992eb47d441be2acd5b42ae"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Insight answers keep the script used to produce them. Spreadsheet artifacts show previews again, or say when no preview is available instead of showing a broken viewer.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "9808051cef056dfe50524a56295fa9ceaf32b5ba",
+              "introduced_by": "66469b56a65e1508a2a4b8f60e832037ba0f5ff7"
+            },
+            {
+              "repository": "backend",
+              "commit": "1bbe4fb3b9e7211cba988bc8fa091b610eba37d9",
+              "introduced_by": "cadbbf25610eef93879a439a3247d7bc9462521c"
+            },
+            {
+              "repository": "frontend",
+              "commit": "681367d31dd649d2ac0aa8039848354b039b246e",
+              "introduced_by": "66469b56a65e1508a2a4b8f60e832037ba0f5ff7"
+            },
+            {
+              "repository": "backend",
+              "commit": "f83ec94ecb23310ad9c545dc0df36e0e7b430c45",
+              "introduced_by": "cadbbf25610eef93879a439a3247d7bc9462521c"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Smart fill in Sheets keeps the references your examples share.",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "309ce13aa0ea49ecea411f7eaa6ebdb91ac90954",
+              "introduced_by": "cadbbf25610eef93879a439a3247d7bc9462521c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "release-notes/2026/10-31",
+      "from": "2026-10-20",
+      "through": "2026-10-31",
+      "production_merges": [
+        {
+          "repository": "frontend",
+          "sha": "77de2d4ea723db601d74108fd196e20e87607158",
+          "merged_at": "2026-10-24T20:47:18+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/commit/77de2d4ea723db601d74108fd196e20e87607158"
+        },
+        {
+          "repository": "frontend",
+          "sha": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2",
+          "merged_at": "2026-10-25T14:21:49+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/877"
+        },
+        {
+          "repository": "frontend",
+          "sha": "a41076e5bf8df38e37092487202a8ef8958b28fb",
+          "merged_at": "2026-10-28T16:50:18+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/commit/a41076e5bf8df38e37092487202a8ef8958b28fb"
+        },
+        {
+          "repository": "frontend",
+          "sha": "2ea4163743c66c39980824c9a03e0b56033dcb60",
+          "merged_at": "2026-10-28T23:04:46+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/883"
+        },
+        {
+          "repository": "frontend",
+          "sha": "e94957957659554f017e43e4f6da78172ef2e7e0",
+          "merged_at": "2026-10-29T23:59:42+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/887"
+        },
+        {
+          "repository": "frontend",
+          "sha": "625842d4e969a367cbd7bd89ac01362a679f7fd0",
+          "merged_at": "2026-10-31T12:54:42+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/890"
+        },
+        {
+          "repository": "backend",
+          "sha": "eebb144cf3d8cded229676d07155fcce44a81866",
+          "merged_at": "2026-10-21T19:17:52+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/commit/eebb144cf3d8cded229676d07155fcce44a81866"
+        },
+        {
+          "repository": "backend",
+          "sha": "e31c4636bb2ca359c09a875b2174befa6476dccf",
+          "merged_at": "2026-10-21T19:18:02+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/commit/e31c4636bb2ca359c09a875b2174befa6476dccf"
+        },
+        {
+          "repository": "backend",
+          "sha": "4173592b3594f2aa59b9ef3bcf39425546a387b4",
+          "merged_at": "2026-10-23T14:03:29+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/commit/4173592b3594f2aa59b9ef3bcf39425546a387b4"
+        },
+        {
+          "repository": "backend",
+          "sha": "7537c145fa3d77484b374d28f9fa7a4fe42dc279",
+          "merged_at": "2026-10-25T14:19:26+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/472"
+        },
+        {
+          "repository": "backend",
+          "sha": "2c6520edbb6034eaf2518b627feb6642cece83b1",
+          "merged_at": "2026-10-28T23:03:23+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/489"
+        },
+        {
+          "repository": "backend",
+          "sha": "f3392e2024ee65f42c0a4e175325cb8cfad7be5c",
+          "merged_at": "2026-10-30T00:00:58+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/494"
+        }
+      ],
+      "changes": [
+        {
+          "category": "New",
+          "text": "**Transfer ownership of your work.** Hand an item to another workspace member from the share dialog. Removing a member from the workspace also removes their shares. [Share a dashboard](/dashboards/how-to/share-a-dashboard).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "81245fcc80c7278c152311e029b67566c41d56c5",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "backend",
+              "commit": "a1462e11474574d18b89b2c17d8a13196c0bfcb9",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            },
+            {
+              "repository": "backend",
+              "commit": "51a0c81f556462a90533952f9c944a60e8992d6e",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Keep billing with owners and admins.** Only workspace owners and admins can change plans, check out, buy credits, set auto-reload, or cancel. Editors and viewers see who to ask instead of a buy button. [Review billing](/workspace/usage-and-billing).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "5de1c3608ebef71137585752069f1b0ddda9c97b",
+              "introduced_by": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2"
+            },
+            {
+              "repository": "backend",
+              "commit": "0a7ce4ce9189e1abba09571c90990c698609a4f7",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Download your invoices.** Invoices show their number and description, and you can download the attached PDF. Workspaces on a managed contract see the contract's credits and no upgrade or cancel prompts.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "a643dc6a4610b3034b6f160d2219e64bf83c9b7b",
+              "introduced_by": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2"
+            },
+            {
+              "repository": "backend",
+              "commit": "d91f95a56833256ef6d832278a20189809ca79cd",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            },
+            {
+              "repository": "frontend",
+              "commit": "6baf256e95470f43657477750ccac152e3e8407e",
+              "introduced_by": "e94957957659554f017e43e4f6da78172ef2e7e0"
+            },
+            {
+              "repository": "frontend",
+              "commit": "7e5a9e471a6440713c98e13f691dabb01df9a979",
+              "introduced_by": "e94957957659554f017e43e4f6da78172ef2e7e0"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Use Supaboard in Slack more reliably.** Long requests keep running in the background, and charts arrive as rows of data you can read in Slack. [Connect Slack](/analyst/integrations/connect-supaboard-to-slack).",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "3747d372eaa594b995ae02187cb3509485aa6410",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            },
+            {
+              "repository": "backend",
+              "commit": "aff16843ff13af2efe81b0a62b33cb45b4a38183",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Give agents more of your data.** Newly remapped tables and Sheets can be added as agent data sources, and the User Access you choose when creating an agent is kept. [Set up an agent](/agents/set-up-an-agent).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "473ec40d94a3ba1e44421e74241ac0b16d79bec6",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "5ab2f7cd3b4914b46180073b28d47cd5b7bd0001",
+              "introduced_by": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2"
+            },
+            {
+              "repository": "backend",
+              "commit": "e83d01df644a5f9f82c27cceb45158148608a0ee",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Write queries faster.** Query Bench autocomplete shows suggestions that fit where you are typing, including Python completions. [Write queries](/query-bench/writing-sql-queries).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "5131d4e0a14ea898fa6ebac29197a97669c22c95",
+              "introduced_by": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2"
+            },
+            {
+              "repository": "backend",
+              "commit": "1e26573a9c997533a1c72ea113dfb2c0cb6fbf35",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Keep your connections and sessions private.** The connection URL field masks passwords and other secrets, saved credentials are never sent back to the browser, and sign-in sessions stay out of page addresses.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "0ec5fa118d2fb773ecc4f54fe8f586ab62c98023",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "c44626b7e85dbffc46a9ddf97ae7e0c1aa9b957f",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "eed86a5efed8398165f4c6c77bda20b56d2bbf02",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Database passwords with special characters connect correctly. Multi-table SQL works on schema-pinned Postgres sources, and paged Oracle custom queries and queries with CTE column lists keep their results intact.",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "3b9650a8815c5d50ee81d448940440b64732c793",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            },
+            {
+              "repository": "backend",
+              "commit": "c5bffb1b2b36a47e96dbae1ac4820c3166d9f422",
+              "introduced_by": "2c6520edbb6034eaf2518b627feb6642cece83b1"
+            },
+            {
+              "repository": "backend",
+              "commit": "aca17d95cda4e32ac115c3180a1b1f922f7964b9",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            },
+            {
+              "repository": "backend",
+              "commit": "8e7dc31b539c2bf18b1b6662879f81ed33ed46e8",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Copying or selecting table cells follows the column order and titles shown on screen.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "48012fc364564c9ffa0bd3cef527b6b453e2decc",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "39a37cdddcb5f0297fdc3e736bac977c36c65fab",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "039ff39773eb3984226024781a45bf2b461419f3",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "A dashboard filter that a widget can't use is left out and named on that widget. Presentations built from dashboard widgets keep every widget you named and only its data.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "9f985278e54b78bb98c9d1dd5ed0b2fa0e1278a6",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "backend",
+              "commit": "dc9569ec16c339a619b6499fa4b06084a522652e",
+              "introduced_by": "7537c145fa3d77484b374d28f9fa7a4fe42dc279"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Switching workspace no longer stops chat replies that are still running. Chat text boxes grow as you type.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "afdb31dec239474586d643fe9d2a2be1b74c021a",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "575c49fcb2acab4b4f00770908c7656f06060f8c",
+              "introduced_by": "e94957957659554f017e43e4f6da78172ef2e7e0"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Mini board sign-in offers a password reset, the login page shows a single sign-up prompt, and going back repeatedly while connecting a data source during onboarding no longer breaks the flow.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "e8af06f7a5705da48fce2e3cfea707076abedd3c",
+              "introduced_by": "625842d4e969a367cbd7bd89ac01362a679f7fd0"
+            },
+            {
+              "repository": "frontend",
+              "commit": "0fb785da4a0afbf6b70d4cbfedf02ea1b9b98faf",
+              "introduced_by": "2ea4163743c66c39980824c9a03e0b56033dcb60"
+            },
+            {
+              "repository": "frontend",
+              "commit": "365e77a8dd33f418933a75e44b6a3c6ab065a1a4",
+              "introduced_by": "c64a01ded9f59cc513d9c0e87eac31ddefc3fbf2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "release-notes/2026/11-13",
+      "from": "2026-11-01",
+      "through": "2026-11-13",
+      "production_merges": [
+        {
+          "repository": "frontend",
+          "sha": "007b13a72ecc8373a9950376441ee129fe6d5f05",
+          "merged_at": "2026-11-04T12:34:16+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/893"
+        },
+        {
+          "repository": "frontend",
+          "sha": "abe9c9f637cdc2b2797c50a91b5b4224822792e6",
+          "merged_at": "2026-11-06T18:21:58+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/896"
+        },
+        {
+          "repository": "frontend",
+          "sha": "27188caf1b93fb61e49b01cf8d72cf9fca406732",
+          "merged_at": "2026-11-11T14:58:20+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/901"
+        },
+        {
+          "repository": "frontend",
+          "sha": "326c1ef2d7f9387244977447e8b046ebd29bc0d8",
+          "merged_at": "2026-11-13T00:34:22+05:30",
+          "url": "https://github.com/Supaboard-AI/supaboard-frontend/pull/904"
+        },
+        {
+          "repository": "backend",
+          "sha": "f5778065446e8da70bb42ac8fc5c5c6ebb481ac7",
+          "merged_at": "2026-11-04T12:36:30+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/500"
+        },
+        {
+          "repository": "backend",
+          "sha": "7d8a16f644d414caddf54dda365433b0ccc1414e",
+          "merged_at": "2026-11-06T18:19:49+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/506"
+        },
+        {
+          "repository": "backend",
+          "sha": "82a2d09cf286c7da2d6fb39318e8bd606ede4241",
+          "merged_at": "2026-11-11T14:46:31+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/513"
+        },
+        {
+          "repository": "backend",
+          "sha": "dc1b134c0300fe916a12de8f3b9616875f0ba911",
+          "merged_at": "2026-11-13T00:26:47+05:30",
+          "url": "https://github.com/Supaboard-AI/go-supaboard-backend/pull/516"
+        }
+      ],
+      "changes": [
+        {
+          "category": "New",
+          "text": "**Keep a sheet in sync with its source.** Create a live sheet from a database query, a read-only connector tool, or an Excel or CSV file in SharePoint or OneDrive. Preview the rows, refresh on demand, and edit the source later. The AI can also create live sheets for dashboards. [Use Sheets](/sheets/overview).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "da5dfbaa3086ea7e905304cf9001c4b3fc904f4c",
+              "introduced_by": "007b13a72ecc8373a9950376441ee129fe6d5f05"
+            },
+            {
+              "repository": "backend",
+              "commit": "87533548558d4a9586a3183fb3df9e2ed8e986a4",
+              "introduced_by": "f5778065446e8da70bb42ac8fc5c5c6ebb481ac7"
+            },
+            {
+              "repository": "backend",
+              "commit": "5d4f33aa6471978fc8a62baff9ef1ffb465d3f00",
+              "introduced_by": "f5778065446e8da70bb42ac8fc5c5c6ebb481ac7"
+            }
+          ]
+        },
+        {
+          "category": "New",
+          "text": "**Connect Microsoft 365.** Agents can work with Outlook Mail, Outlook Calendar, OneDrive, SharePoint, Excel, Teams, Word, PowerPoint, and Contacts. [Connect tools](/agents/tools).",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "8ebff0e4ec39239fc95b8867f6edfbb116ac24c9",
+              "introduced_by": "f5778065446e8da70bb42ac8fc5c5c6ebb481ac7"
+            }
+          ]
+        },
+        {
+          "category": "New",
+          "text": "**Control data access with Security Groups.** In **Settings → Security Groups**, hide columns and tables, limit rows to allowed values, keep data from the AI, and choose which features members can use. Apply a group to roles, people, embeds, and datasites. Owners and admins are exempt. [Manage access](/workspace/invite-and-manage-access).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "945ad7688ca951bf9fa72180d01244f294176825",
+              "introduced_by": "27188caf1b93fb61e49b01cf8d72cf9fca406732"
+            },
+            {
+              "repository": "backend",
+              "commit": "e471a5ff133490140f7e82c8a842b2cf139b2694",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            }
+          ]
+        },
+        {
+          "category": "New",
+          "text": "**Restrict a workspace to trusted networks.** In **Settings → Network**, owners and admins can list the IP ranges allowed to reach the workspace. The owner's own sign-in is never locked out.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "5e1bd9e975614b3c14ccf7164088d7b1648a8fe0",
+              "introduced_by": "27188caf1b93fb61e49b01cf8d72cf9fca406732"
+            },
+            {
+              "repository": "backend",
+              "commit": "41273a88d2ca11d80999a9090d59679f13bc21fc",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            },
+            {
+              "repository": "backend",
+              "commit": "8bcce2ef2942dc2090dbd901cb1b2acc4660fe33",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Find more connectors.** The connector catalog adds 98 tools across ten new categories, shown in a wider three-column layout. Some are marked as coming soon. [Connect tools](/agents/tools).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "e2033dc8e2fb05395d4e115fa153004de111f22c",
+              "introduced_by": "27188caf1b93fb61e49b01cf8d72cf9fca406732"
+            },
+            {
+              "repository": "backend",
+              "commit": "bdc92ef865a7918be1228399c73623668c72ec80",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Undo AI changes to dashboards and datasites.** Ask the AI to undo or go back to an earlier version. A restored datasite updates its preview, and the live site changes when you publish.",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "3e6052bfdf5577edd126aba13d27eb740088a4de",
+              "introduced_by": "7d8a16f644d414caddf54dda365433b0ccc1414e"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Delete generated files.** Remove a generated file from Artifacts or ask the AI to delete it, and remove a source file from the datasite explorer. [Find artifacts](/artifacts/overview).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "55b2eb17ac5554d8e2a0e29eb3dc1576f229a319",
+              "introduced_by": "326c1ef2d7f9387244977447e8b046ebd29bc0d8"
+            },
+            {
+              "repository": "backend",
+              "commit": "38ddddaf55ded2a4f5092104d5e894b6cebd9be4",
+              "introduced_by": "dc1b134c0300fe916a12de8f3b9616875f0ba911"
+            }
+          ]
+        },
+        {
+          "category": "Improved",
+          "text": "**Pick Sheets tables by name.** The data access picker names Sheets tables by tab and table, and the AI reads them as typed tables. A failing agent evaluation lists each issue it found. [Configure agents](/agents/overview).",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "b784074f1ea1d962256f918a4dd963607cf96135",
+              "introduced_by": "326c1ef2d7f9387244977447e8b046ebd29bc0d8"
+            },
+            {
+              "repository": "backend",
+              "commit": "e74512c63803f294bbca839d7727f1b69d4f175b",
+              "introduced_by": "dc1b134c0300fe916a12de8f3b9616875f0ba911"
+            },
+            {
+              "repository": "frontend",
+              "commit": "5d1288d5bb9c7f4cb9503de3110482eeca6de67a",
+              "introduced_by": "007b13a72ecc8373a9950376441ee129fe6d5f05"
+            },
+            {
+              "repository": "backend",
+              "commit": "e41e831e18074d66e76f6977bebdf86347fc0954",
+              "introduced_by": "f5778065446e8da70bb42ac8fc5c5c6ebb481ac7"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Formula-heavy workbook imports and wide pastes no longer time out, and a single filled-down formula no longer fails an Excel upload.",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "39b2a4dd46d9fc46b3e3f2b567d89e3024de31b0",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            },
+            {
+              "repository": "backend",
+              "commit": "f341fa7771d115a3be0c2224aed4d1a7ae27f403",
+              "introduced_by": "7d8a16f644d414caddf54dda365433b0ccc1414e"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Python queries get the same time limit as SQL, long Microsoft files are read in full, and row-filtered queries are no longer refused in workspaces with AI exclusions.",
+          "sources": [
+            {
+              "repository": "backend",
+              "commit": "7db9393c05d3065cf4d602b2fb533d1523085afc",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            },
+            {
+              "repository": "backend",
+              "commit": "987b92ba2338fb4a75535a77cdae58dfeacca5ab",
+              "introduced_by": "7d8a16f644d414caddf54dda365433b0ccc1414e"
+            },
+            {
+              "repository": "backend",
+              "commit": "968e668ffe8320c58b2868bda00f7da8aa7382d0",
+              "introduced_by": "82a2d09cf286c7da2d6fb39318e8bd606ede4241"
+            }
+          ]
+        },
+        {
+          "category": "Fixed",
+          "text": "Dashboard text widgets no longer go blank.",
+          "sources": [
+            {
+              "repository": "frontend",
+              "commit": "aef3b8ba48fd1d4871c88442044b81caab0f0e15",
+              "introduced_by": "abe9c9f637cdc2b2797c50a91b5b4224822792e6"
             }
           ]
         }
