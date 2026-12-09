@@ -1,34 +1,121 @@
 ---
 sidebarTitle: "Ask from Claude"
-title: "Connect Supaboard to Claude"
+title: "Use Supaboard with Claude and other AI assistants"
 ---
 
-Supaboard is available as a **connector for Claude**. Add it once, and you can ask questions about your dashboards and data from inside a Claude conversation — without opening Supaboard.
+Supaboard is available as a **remote MCP server** for Claude and any other MCP client — Claude Code, Cursor, VS Code, Cline and ChatGPT. Add it once, and you can ask questions about your data, read dashboards, and build dashboards, queries and automations from inside a conversation — without opening Supaboard.
 
 Answers come back the way they would in Supaboard: prose, tables, KPIs, and charts rendered as real images in your workspace's theme.
 
 > **Not to be confused with [MCP & Tools](/agents/tools).** That page is about tools Supaboard **calls out to** — your APIs, your services. This page is the opposite direction: Supaboard is the server, and Claude is the client calling it. Same protocol, opposite direction, different audience.
 
+**Listings:** [Claude directory](https://claude.ai/directory/supaboard) · [Official MCP Registry (`ai.supaboard/supaboard`)](https://registry.modelcontextprotocol.io/v0/servers?search=ai.supaboard/supaboard) · [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_69a6bda5812481919f8d014f615da6ab) · [GitHub](https://github.com/Supaboard-AI/supaboard-mcp)
+
+{/* TODO: embed the 60–90 s demo video here once it is published, e.g.:
+<Frame caption="Connect Supaboard to Claude and ask your first question.">
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Supaboard in Claude demo" allowFullScreen />
+</Frame>
+*/}
+
 
 ## What You Can Do With It
 
-Once connected, you can ask Claude things like:
+Once connected, you can ask things like:
 
-- *"What dashboards do we have in the analytics workspace?"*
-- *"What's on the Revenue Overview dashboard?"*
-- *"How did signups trend last quarter?"*
+- *"What was our revenue by region last quarter, and which region grew fastest?"*
+- *"Summarise the Sales Pipeline dashboard and call out anything unusual this week."*
+- *"Build a dashboard of weekly signups, activation rate and churn for the last 6 months."*
+- *"Create an automation that emails me a summary of yesterday's orders every morning at 8am."*
 - *"Switch to the EU workspace and ask the same question."*
 
-Claude works out which Supaboard capability it needs and calls it. You don't invoke anything by name.
+The assistant works out which Supaboard tool it needs and calls it. You don't invoke anything by name.
 
 
-## Connecting
+## Server URL
 
-Supaboard uses OAuth, so you never paste a token or an API key.
+It is a hosted server, so there is nothing to install or run. Use this URL in any MCP client:
 
-1. Add Supaboard as a connector in Claude, using your Supaboard host as the MCP server URL.
-2. Claude opens Supaboard's sign-in page. Sign in with your normal Supaboard account.
-3. Choose what the connector should answer from.
+```
+https://prod-api.supaboard.tech/mcp
+```
+
+| | |
+| --- | --- |
+| **Transport** | Streamable HTTP |
+| **Auth** | OAuth 2.1 with dynamic client registration |
+
+
+## Set up in your client
+
+<Tabs>
+  <Tab title="Claude">
+    In claude.ai, Claude Desktop or the Claude mobile app: **Settings → Connectors → Add custom connector**, name it `Supaboard`, and paste:
+
+    ```
+    https://prod-api.supaboard.tech/mcp
+    ```
+
+    Then click **Connect** and sign in.
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http supaboard https://prod-api.supaboard.tech/mcp
+    ```
+
+    Run `/mcp` in Claude Code and choose **Authenticate** to sign in.
+  </Tab>
+  <Tab title="Cursor">
+    `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+    ```json
+    {
+      "mcpServers": {
+        "supaboard": {
+          "url": "https://prod-api.supaboard.tech/mcp"
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    `.vscode/mcp.json`:
+
+    ```json
+    {
+      "servers": {
+        "supaboard": {
+          "type": "http",
+          "url": "https://prod-api.supaboard.tech/mcp"
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Cline">
+    **MCP Servers → Configure → Configure MCP Servers**, then add to `cline_mcp_settings.json`:
+
+    ```json
+    {
+      "mcpServers": {
+        "supaboard": {
+          "type": "streamableHttp",
+          "url": "https://prod-api.supaboard.tech/mcp"
+        }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+
+## Sign-in and Permissions
+
+Supaboard uses **OAuth 2.1 with dynamic client registration**, so you never paste an API key, token, client ID or secret. Your client registers itself and handles the flow; you sign in once.
+
+1. Add the server URL to your client (see above).
+2. A browser window opens on Supaboard's sign-in page. Sign in with your normal Supaboard account.
+3. Pick the workspace and agent to answer from, and approve access.
+4. The client stores the token and refreshes it as needed.
 
 ### Choosing a workspace and agent
 
@@ -47,30 +134,66 @@ Agents that are still indexing your data are shown but flagged as not ready. You
 
 If you have no workspaces at all you'll see: *"You don't have any workspaces yet. Create one in Supaboard first, then connect again."*
 
+You can switch workspace or agent at any time — ask the assistant to *"switch to the marketing workspace"*. You don't need to reconnect.
 
-## What Claude Can and Cannot Do
+### Scopes
 
-Seven capabilities are exposed:
-
-| Capability | What it does |
+| Scope | Allows |
 | --- | --- |
-| **List namespaces** | Lists the workspaces you can access |
-| **List agents** | Lists the agents inside a workspace |
-| **Get active workspace and agent** | Reports which workspace and agent questions currently run against |
-| **Switch workspace or agent** | Changes which workspace and agent subsequent questions use |
-| **List dashboards** | Lists the dashboards in a workspace, grouped |
-| **Describe a dashboard** | Describes one dashboard — its widgets, their types, the questions they answer, and the queries behind them |
-| **Ask SupaBoard AI** | Runs a full question through Supaboard's AI pipeline and returns the answer |
+| `supaboard:ask_ai` | **Required.** Read tools: asking questions, reading dashboards, queries, automations, datasites and agents. |
+| `supaboard:write` | **Optional.** Tools that create or change things: dashboards, queries, datasites, automations and agent knowledge. |
 
-### Read-only, with one exception
-
-The connector is **read-only against your data**. It cannot create, edit, or delete a dashboard, a query, an agent, or anything else in your workspace.
-
-The one thing it can change is **which workspace and agent it is pointed at**. Switching is non-destructive, persists across the conversation, and does not require reconnecting — ask Claude to *"switch to the marketing workspace"* and it will.
+A connection without `supaboard:write` only sees the read tools.
 
 ### Access follows your Supaboard permissions
 
 The connector acts as **you**. It can only see workspaces you belong to, agents you're allowed to use, and data your [resource access](/workspace/overview#resource-access) permits. Connecting it does not widen anyone's access, including your own.
+
+
+## Tools
+
+The full list is also in the [server README](https://github.com/Supaboard-AI/supaboard-mcp#tools).
+
+### Read (`supaboard:ask_ai`)
+
+| Tool | What it does |
+| --- | --- |
+| `supaboard_list_namespaces` | List the namespaces (workspaces) you can access. |
+| `supaboard_list_agents` | List the agents in a namespace. |
+| `supaboard_get_context` | Show which workspace and agent questions currently run against. |
+| `supaboard_set_context` | Switch the workspace and/or agent for later questions. |
+| `supaboard_ask_ai` | Answer a question with Supaboard AI over your workspace data (and the web when needed). |
+| `supaboard_list_dashboards` | List the dashboards in a workspace, grouped. |
+| `supaboard_get_dashboard` | Read a dashboard's widgets and what they currently show, re-queried live. |
+| `supaboard_summarize_dashboard` | Summarise a dashboard, or answer one question about it, from live data. |
+| `supaboard_summarize_widget` | Summarise one chart, table or KPI from its freshly run query. |
+| `supaboard_list_queries` | List or read saved queries, plus the resources and tables you can query. |
+| `supaboard_list_automations` | List automations with their status, schedule and last run. |
+| `supaboard_get_automation` | Read one automation: its nodes and how they are wired. |
+| `supaboard_list_automation_node_types` | List every trigger and action an automation can use, with its fields. |
+| `supaboard_view_datasite` | List datasites or open one: build progress, files and a preview link. |
+| `supaboard_get_agent` | Read an agent's profile and what it has been taught. |
+
+### Write (`supaboard:write`)
+
+| Tool | What it does |
+| --- | --- |
+| `supaboard_generate_dashboard` | Build a full dashboard from one description, queried against real data. |
+| `supaboard_write_query` | Write, run and save a new query (SQL, MongoDB or Python) from a description. |
+| `supaboard_edit_query` | Change a saved query and re-run it. |
+| `supaboard_create_datasite` | Build a datasite (pages, styling, live queries) from one description. |
+| `supaboard_update_datasite` | Change a datasite, publish it, or both. |
+| `supaboard_create_automation` | Build a draft automation (trigger plus actions) in one call. |
+| `supaboard_update_automation` | Rename, reconfigure, rewire or extend an automation. |
+| `supaboard_delete_automation` | Permanently delete an automation and its run history. |
+| `supaboard_publish_automation` | Publish an automation so it runs on schedule, or unpublish it. |
+| `supaboard_test_automation_node` | Run one automation node and show its output. |
+| `supaboard_test_automation` | Run the whole automation once now, with real side effects. |
+| `supaboard_teach_agent` | Add, change or remove an agent's knowledge, memories, rules or skills. |
+
+<Note>
+Tools that delete, publish or send ask for confirmation before they act. `supaboard_test_automation` runs the automation for real, including any emails or messages it sends.
+</Note>
 
 
 ## What Answers Look Like
@@ -84,11 +207,7 @@ The connector acts as **you**. It can only see workspaces you belong to, agents 
 
 If a chart fails to render, the rest of the answer still comes through with a note in place of the image — one broken chart does not lose you the whole answer.
 
-### Describing a dashboard returns structure, not figures
-
-**Describe a dashboard** tells Claude what a dashboard contains — widget names, types, and the queries behind them. The stored widget values it reports can be hours stale.
-
-For current numbers, ask a question instead of asking about the dashboard. Claude generally does this on its own, but if a figure looks off, asking *"what's the actual current value?"* forces a live query.
+Reading or summarising a dashboard or widget re-runs its queries, so the figures are live, not the stored values from the last refresh.
 
 
 ## Timing
@@ -100,7 +219,7 @@ That is normal, not a hang. Claude waits for it rather than retrying, so let it 
 
 ## Other Chat Surfaces
 
-The connector is built on MCP, and the same foundation serves other clients. **Slack** is available today — see [Connect Supaboard to Slack](/analyst/integrations/connect-supaboard-to-slack); it receives its own native block format. **ChatGPT** is in progress on the same foundation and receives an interactive HTML widget rather than images.
+The connector is built on MCP, and the same foundation serves other clients. **Slack** is available today — see [Connect Supaboard to Slack](/analyst/integrations/connect-supaboard-to-slack); it receives its own native block format. **ChatGPT** is available as the [Supaboard app in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_69a6bda5812481919f8d014f615da6ab); everything works there except building or changing automations — in ChatGPT, automations can be listed and read only.
 
 
 ## Troubleshooting
@@ -112,3 +231,4 @@ The connector is built on MCP, and the same foundation serves other clients. **S
 | A question takes over a minute | Expected — see [Timing](#timing). |
 | Claude answers from the wrong workspace | Ask it to switch, or check the current one by asking which workspace it's using. |
 | You can't see a dashboard you know exists | The connector inherits your permissions. Confirm you can open that dashboard in Supaboard itself. |
+| The assistant can read but can't create or change anything | The connection was approved without `supaboard:write`. Disconnect, reconnect, and approve write access. |
