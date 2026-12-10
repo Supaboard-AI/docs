@@ -36,7 +36,7 @@
                 "group": "Ask from other apps",
                 "pages": [
                   "analyst/integrations/connect-supaboard-to-slack",
-                  "analyst/integrations/connect-supaboard-to-claude"
+                  "analyst/integrations/connect-supaboard-to-ai-agent"
                 ]
               }
             ]
@@ -339,7 +339,12 @@
     },
     {
       "source": "/connect-supaboard-to-claude",
-      "destination": "/analyst/integrations/connect-supaboard-to-claude",
+      "destination": "/analyst/integrations/connect-supaboard-to-ai-agent",
+      "permanent": true
+    },
+    {
+      "source": "/analyst/integrations/connect-supaboard-to-claude",
+      "destination": "/analyst/integrations/connect-supaboard-to-ai-agent",
       "permanent": true
     },
     {
