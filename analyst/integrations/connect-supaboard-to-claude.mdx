@@ -45,6 +45,17 @@ https://prod-api.supaboard.tech/mcp
 | **Auth** | OAuth 2.1 with dynamic client registration |
 
 
+## Requirements
+
+No paid plan, admin approval or custom OAuth app is required.
+
+- **Plan:** The Supaboard MCP server works on every plan, including Free. Tools that run AI analysis (such as asking a question of your data or generating a dashboard) use Supaboard AI credits. Free workspaces get a one-time 400 credits, and paid plans get a weekly allowance per seat. If a paid plan lapses, the connection stays in place and the tools say the plan needs renewing. They work again as soon as it's renewed, with no need to reconnect.
+- **Auth:** Standard OAuth 2.1 with dynamic client registration, so there's no OAuth app to create and no client ID or secret to configure. Users sign in with their Supaboard account and approve access.
+- **Permissions:** Access follows the user's existing workspace role. Any active member can use the read and analysis tools. Tools that create or edit things (dashboards, agents, automations, knowledge) also need an Editor, Admin or Owner role, and the user must grant the write scope when connecting.
+- **Regional limits:** None.
+- **Prerequisite:** A Supaboard workspace with at least one data source connected, since the tools answer questions over that data.
+
+
 ## Set up in your client
 
 <Tabs>
@@ -231,4 +242,4 @@ The connector is built on MCP, and the same foundation serves other clients. **S
 | A question takes over a minute | Expected — see [Timing](#timing). |
 | Claude answers from the wrong workspace | Ask it to switch, or check the current one by asking which workspace it's using. |
 | You can't see a dashboard you know exists | The connector inherits your permissions. Confirm you can open that dashboard in Supaboard itself. |
-| The assistant can read but can't create or change anything | The connection was approved without `supaboard:write`. Disconnect, reconnect, and approve write access. |
+| The assistant can read but can't create or change anything | The connection was approved without `supaboard:write`, or your workspace role is below Editor. Check your role, then disconnect, reconnect, and approve write access. |
